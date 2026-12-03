@@ -7,16 +7,16 @@
 
 let
   pname = "opencode";
-  version = "2.4.3";
+  version = "2.4.4";
 
   sources = {
     x86_64-linux = {
       url = "https://registry.npmjs.org/@opencode/cli-linux-x64/-/cli-linux-x64-${version}.tgz";
-      hash = "sha256-4fvenAQbq1R4QhSdCSc/OHqkBi/aUfnBavfcM5q7Ab4=";
+      hash = "sha256-GZ9/7fXYZ4TSFDodIxWjjdHx+YQxrKwsr5bgE5H+0lE=";
     };
     aarch64-linux = {
       url = "https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-${version}.tgz";
-      hash = "sha256-tjEOBSw0A5AvY39KVokK/k59Vw/hMfFTsZgAbXEXQaM=";
+      hash = "sha256-RC99pR6Bzo5WowBkUuWh3W2c/fAFfglAI7vAyXjATUU=";
     };
   };
 
