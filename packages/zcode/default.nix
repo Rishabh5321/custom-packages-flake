@@ -5,12 +5,12 @@
 
 let
   pname = "zcode";
-  version = "4.1.2";
+  version = "4.2.0";
 
   src = fetchurl {
     name = "${pname}-${version}.AppImage";
     url = "https://cdn-zcode.z.ai/zcode/electron/releases/${version}/linux-x64/ZCode-${version}-linux-x64.AppImage";
-    hash = "sha256-ULTvGd3G3eGTaie+UoEEQbB8Il7zvTwF55DKOZpddWg=";
+    hash = "sha256-Nq1WP0WXVcBp3xecq84oxRxQjrPBAJTIPJzEraaJfUw=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
