@@ -16,6 +16,7 @@ rec {
   teledrive = pkgs.callPackage ./teledrive/default.nix { };
   helium = pkgs.callPackage ./helium/default.nix { };
   hydralauncher = pkgs.callPackage ./hydralauncher/default.nix { };
+  nuvio = pkgs.callPackage ./nuvio/default.nix { };
   opera = pkgs.callPackage ./opera/default.nix { };
   zcode = pkgs.callPackage ./zcode/default.nix { };
   bitchord = pkgs.callPackage ./bitchord/default.nix { };
