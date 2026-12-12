@@ -1,6 +1,7 @@
 { lib
 , rustPlatform
 , fetchFromGitHub
+, fetchurl
 , versionCheckHook
 , gettext
 , glib
@@ -22,6 +23,14 @@
 ,
 }:
 
+let
+  # Since 1.3.1 upstream downloads the streaming server at build time.
+  # Keep this in sync with `package.metadata.server.version` in Cargo.toml.
+  serverJs = fetchurl {
+    url = "https://dl.strem.io/server/v4.23.0/desktop/server.js";
+    hash = "sha256-Cmnf2sbgiEW6w8M/6Jwl8UyMKZ2PK7J0RXZJWmDcQ+g=";
+  };
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stremio-linux-shell";
   version = "1.3.1";
@@ -70,7 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     install -Dm644 data/com.stremio.Stremio.desktop $out/share/applications/com.stremio.Stremio.desktop
     install -Dm644 data/icons/com.stremio.Stremio.svg $out/share/icons/hicolor/scalable/apps/com.stremio.Stremio.svg
-    install -Dm644 data/server.js $out/share/stremio/server.js
+    install -Dm644 ${serverJs} $out/share/stremio/server.js
 
     # Install schemas
     install -Dm644 data/com.stremio.Stremio.gschema.xml $out/share/glib-2.0/schemas/com.stremio.Stremio.gschema.xml
