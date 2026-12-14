@@ -14,6 +14,7 @@ rec {
   stremio = pkgs.callPackage ./stremio/default.nix { };
   stremio-enhanced = pkgs.callPackage ./stremio-enhanced/default.nix { };
   teledrive = pkgs.callPackage ./teledrive/default.nix { };
+  vysetv = pkgs.callPackage ./vysetv/default.nix { };
   helium = pkgs.callPackage ./helium/default.nix { };
   hydralauncher = pkgs.callPackage ./hydralauncher/default.nix { };
   nuvio = pkgs.callPackage ./nuvio/default.nix { };

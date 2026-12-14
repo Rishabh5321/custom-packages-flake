@@ -31,6 +31,7 @@ A Nix flake containing custom packages for NixOS and Linux.
 | `thorium-avx2` | Thorium Browser (AVX2) - A fast and secure web browser |
 | `thorium-sse3` | Thorium Browser (SSE3) - A fast and secure web browser |
 | `thorium-sse4` | Thorium Browser (SSE4) - A fast and secure web browser |
+| `vysetv` | Free app for movies, shows, anime, live TV, music and audiobooks |
 | `zcode` | Official Harness for GLM-5.3 - AI coding agent desktop application |
 
 <!-- packages:end -->
