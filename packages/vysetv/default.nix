@@ -74,28 +74,28 @@ appimageTools.wrapType2 {
   ];
 
   extraInstallCommands = ''
-    install -Dm644 ${appimageContents}/usr/share/icons/hicolor/256x256/apps/vysetv.png \
-      $out/share/icons/hicolor/256x256/apps/${pname}.png
+        install -Dm644 ${appimageContents}/usr/share/icons/hicolor/256x256/apps/vysetv.png \
+          $out/share/icons/hicolor/256x256/apps/${pname}.png
 
-    install -Dm644 ${appimageContents}/com.vyse.vyse_tv.desktop \
-      $out/share/applications/${pname}.desktop
-    substituteInPlace $out/share/applications/${pname}.desktop \
-      --replace-fail 'Exec=vyse_tv' 'Exec=${placeholder "out"}/bin/${pname}' \
-      --replace-fail 'Icon=vysetv' 'Icon=${pname}'
+        install -Dm644 ${appimageContents}/com.vyse.vyse_tv.desktop \
+          $out/share/applications/${pname}.desktop
+        substituteInPlace $out/share/applications/${pname}.desktop \
+          --replace-fail 'Exec=vyse_tv' 'Exec=${placeholder "out"}/bin/${pname}' \
+          --replace-fail 'Icon=vysetv' 'Icon=${pname}'
 
-    # Replace the FHS entry point with a launcher that disables Impeller. Skia
-    # is still the renderer upstream recommends when Impeller misbehaves; set
-    # VYSETV_IMPELLER=1 to use Impeller again.
-    mv $out/bin/${pname} $out/bin/.${pname}-wrapped
-    cat > $out/bin/${pname} <<'EOF'
-#!${stdenv.shell}
-if [ "''${VYSETV_IMPELLER:-0}" = "1" ]; then
-  exec ${placeholder "out"}/bin/.${pname}-wrapped "$@"
-fi
-export LD_PRELOAD="${disableImpeller}/lib/libdisable-impeller.so''${LD_PRELOAD:+:$LD_PRELOAD}"
-exec ${placeholder "out"}/bin/.${pname}-wrapped "$@"
-EOF
-    chmod +x $out/bin/${pname}
+        # Replace the FHS entry point with a launcher that disables Impeller. Skia
+        # is still the renderer upstream recommends when Impeller misbehaves; set
+        # VYSETV_IMPELLER=1 to use Impeller again.
+        mv $out/bin/${pname} $out/bin/.${pname}-wrapped
+        cat > $out/bin/${pname} <<'EOF'
+    #!${stdenv.shell}
+    if [ "''${VYSETV_IMPELLER:-0}" = "1" ]; then
+      exec ${placeholder "out"}/bin/.${pname}-wrapped "$@"
+    fi
+    export LD_PRELOAD="${disableImpeller}/lib/libdisable-impeller.so''${LD_PRELOAD:+:$LD_PRELOAD}"
+    exec ${placeholder "out"}/bin/.${pname}-wrapped "$@"
+    EOF
+        chmod +x $out/bin/${pname}
   '';
 
   passthru.updateScript = ./update.sh;
