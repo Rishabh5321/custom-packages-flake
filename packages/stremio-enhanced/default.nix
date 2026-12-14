@@ -7,10 +7,10 @@
 
 let
   pname = "stremio-enhanced";
-  version = "1.3.0";
+  version = "1.3.1";
   src = fetchurl {
     url = "https://github.com/REVENGE977/stremio-enhanced/releases/download/v${version}/Stremio.Enhanced-${version}.AppImage";
-    hash = "sha256-gfWQX1BkpFOGsySGomhfNtDbTJTmuvoYAiDdVSj7AnE=";
+    hash = "sha256-mfwgk5UJmolx5u0za+QJLTIJoeyb36De+rMmevcAW2Q=";
   };
   appimageContents = appimageTools.extract { inherit pname version src; };
   serverJs = fetchurl {
