@@ -5,11 +5,11 @@
 
 let
   pname = "teledrive";
-  version = "1.7.1";
+  version = "1.8.1";
 
   src = fetchurl {
     url = "https://github.com/Mahmud0808/TeleDrive/releases/download/v${version}/TeleDrive-${version}-x86_64.AppImage";
-    hash = "sha256-wA/m4d2C4dQsJlw6UJsCau2UQXiWMVEf4JbVKTkuVnI=";
+    hash = "sha256-QX4Jgl9jWiGMf+vsrCr/zDwGMqB4zms2f3NXDW0WrQM=";
   };
 
   appimageContents = appimageTools.extract {
