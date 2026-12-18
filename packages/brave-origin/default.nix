@@ -3,12 +3,12 @@
 
 let
   pname = "brave-origin";
-  version = "1.101.66";
+  version = "1.101.67";
 
   allArchives = {
     x86_64-linux = {
       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin_${version}_amd64.deb";
-      hash = "sha256-JE19oO6OFMytJQv15T9JiWZnaJz5rSSbG/08T77mk7A=";
+      hash = "sha256-e0qMVE1DN3XjDljZJ/Melk57CYtguMrQ8ehPI0puhIY=";
     };
   };
 
