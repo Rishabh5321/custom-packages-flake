@@ -6,10 +6,11 @@
 }:
 let
   pname = "hydralauncher";
-  version = "4.4.3";
+  version = "5.0.3";
+  appimageName = "Hydra-Neo-5.0.3-7b6420b-x86_64.AppImage";
   src = fetchurl {
-    url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
-    hash = "sha256-2NxZVH9U6tjem/yPz870q0gY86ccmqa6YemXbUXcPdE=";
+    url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/${appimageName}";
+    hash = "sha256-89qJ6n3kS/MIOkyjpxrmlm2LZppUnOjnMTqVvv4O/Bc=";
   };
 
   appimageContents = appimageTools.extract { inherit pname src version; };
@@ -17,14 +18,21 @@ in
 appimageTools.wrapType2 {
   inherit pname src version;
 
-  extraInstallCommands = ''
-    install -Dm644 ${appimageContents}/usr/share/icons/hicolor/512x512/apps/hydralauncher.png \
-      $out/share/icons/hicolor/512x512/apps/hydralauncher.png
+  # Hydra 5.x is a Tauri app and expects the system WebKitGTK 4.1 / libsoup 3 runtime.
+  extraPkgs = pkgs: [
+    pkgs.webkitgtk_4_1
+    pkgs.libsoup_3
+    pkgs.libva
+  ];
 
-    install -Dm644 ${appimageContents}/hydralauncher.desktop \
-      $out/share/applications/hydralauncher.desktop
-    substituteInPlace $out/share/applications/hydralauncher.desktop \
-      --replace-fail 'Exec=AppRun' 'Exec=${placeholder "out"}/bin/hydralauncher'
+  extraInstallCommands = ''
+    install -Dm644 ${appimageContents}/usr/share/icons/hicolor/256x256/apps/hydra-neo.png \
+      $out/share/icons/hicolor/256x256/apps/hydra-neo.png
+
+    install -Dm644 ${appimageContents}/usr/share/applications/hydra-neo.desktop \
+      $out/share/applications/hydra-neo.desktop
+    substituteInPlace $out/share/applications/hydra-neo.desktop \
+      --replace-fail 'Exec=hydra %U' 'Exec=${placeholder "out"}/bin/hydralauncher %U'
   '';
 
   meta = {
