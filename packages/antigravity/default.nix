@@ -38,14 +38,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "antigravity";
-  version = "2.41.3-4519145484713984";
+  version = "2.43.0-5263520628080640";
 
   src = fetchurl {
     url =
       if lib.versionAtLeast finalAttrs.version "2.3.0"
       then "https://storage.googleapis.com/antigravity-public/antigravity-hub/${finalAttrs.version}/linux-x64/Antigravity.tar.gz"
       else "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/${finalAttrs.version}/linux-x64/${if lib.versionAtLeast finalAttrs.version "2.0.0" then "Antigravity%20IDE.tar.gz" else "Antigravity.tar.gz"}";
-    hash = "sha256-+AeRJYS1Sz8HV8mybjBb0zjNPHHuKfNBReMkQa4LLN0=";
+    hash = "sha256-M7uzAzvB65cVfRIiALemv98LX8UODlXFo+yksZfzsfY=";
   };
 
   nativeBuildInputs = [
