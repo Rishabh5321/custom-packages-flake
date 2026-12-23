@@ -6,11 +6,11 @@
 }:
 let
   pname = "hydralauncher";
-  version = "5.0.3";
-  appimageName = "Hydra-Neo-5.0.3-7b6420b-x86_64.AppImage";
+  version = "5.0.4";
+  appimageName = "Hydra-Neo-5.0.4-b6b6f07-x86_64.AppImage";
   src = fetchurl {
     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/${appimageName}";
-    hash = "sha256-89qJ6n3kS/MIOkyjpxrmlm2LZppUnOjnMTqVvv4O/Bc=";
+    hash = "sha256-rQJoTmjVSfzaQQoVaqhV2f3vnyWoxW5bvf6vuScsh0Q=";
   };
 
   appimageContents = appimageTools.extract { inherit pname src version; };
