@@ -10,11 +10,11 @@
 
 let
   pname = "vysetv";
-  version = "1.1.7";
+  version = "1.1.8";
 
   src = fetchurl {
     url = "https://gitlab.com/ayman707-ux/vysetvdownloads/-/releases/v${version}/downloads/VyseTV-x86_64.AppImage";
-    hash = "sha256-iIsHtTTTur8UOBYkGpmdMONRQeIwYVte11FZLb1Wd0s=";
+    hash = "sha256-64T+z0Rs6QBbviVxDz8fxOvAUQVgcIx0iQkiKjUsJx0=";
   };
 
   appimageContents = appimageTools.extract { inherit pname src version; };
