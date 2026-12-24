@@ -4,7 +4,6 @@ rec {
   ab-download-manager = pkgs.callPackage ./ab-download-manager/default.nix { };
   better-control = pkgs.callPackage ./better-control/default.nix { };
   fladder = pkgs.callPackage ./fladder/default.nix { };
-  antigravity = pkgs.callPackage ./antigravity/default.nix { };
   altersend = pkgs.callPackage ./altersend/default.nix { };
   brave-origin = pkgs.callPackage ./brave-origin/default.nix { };
   cage-xtmapper = pkgs.callPackage ./cage-xtmapper/default.nix { };

@@ -10,7 +10,6 @@ A Nix flake containing custom packages for NixOS and Linux.
 |---------|-------------|
 | `ab-download-manager` | A Download Manager that speeds up your downloads |
 | `altersend` | A free, open-source, cross-platform application designed for private, peer-to-peer file transfers |
-| `antigravity` | Google Antigravity — an internal Chrome/Electron-based development and onboarding tool |
 | `anymex` | AnymeX - Your Anime & Manga Hub |
 | `better-control` | Simple control panel for linux based on GTK |
 | `bitchord` | Aesthetic YouTube Music client (desktop beta) |
