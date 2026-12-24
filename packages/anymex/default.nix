@@ -59,6 +59,11 @@ appimageTools.wrapAppImage {
       harfbuzz
       gdk-pixbuf
       glib
+      gnutls
+      libunwind
+      libarchive
+      libXv
+      lcms2
     ])
     ++ extraPkgs;
 
