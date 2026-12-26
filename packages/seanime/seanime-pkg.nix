@@ -3,11 +3,11 @@
 
 pkgs.stdenv.mkDerivation rec {
   pname = "seanime";
-  version = "3.10.5";
+  version = "3.10.6";
 
   src = pkgs.fetchurl {
     url = "https://github.com/5rahim/seanime/releases/download/v${version}/seanime-${version}_Linux_x86_64.tar.gz";
-    hash = "sha256-GlWm6UVdmPGAp1and1x6SgeCiOxnN/Eogeo4L1yght0=";
+    hash = "sha256-asshp5k1XTpQQrGth2elEtYlOIPwhPOHHzH+BPcE/DY=";
   };
 
   phases = [ "installPhase" ];
