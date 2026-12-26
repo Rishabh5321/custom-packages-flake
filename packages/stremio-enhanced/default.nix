@@ -14,8 +14,8 @@ let
   };
   appimageContents = appimageTools.extract { inherit pname version src; };
   serverJs = fetchurl {
-    url = "https://dl.strem.io/server/v4.23.0/desktop/server.js";
-    hash = "sha256-Cmnf2sbgiEW6w8M/6Jwl8UyMKZ2PK7J0RXZJWmDcQ+g=";
+    url = "https://dl.strem.io/server/v4.25.2/desktop/server.js";
+    hash = "sha256-Ml2MnFcDlPIz40hjrObvhcUsvgd82k52IUHmyLcyW9w=";
   };
 in
 appimageTools.wrapType2 {
