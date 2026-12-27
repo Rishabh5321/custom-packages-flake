@@ -14,10 +14,10 @@
 }:
 let
   pname = "anymex";
-  version = "3.2.3";
+  version = "3.2.4";
   src = fetchurl {
     url = "https://github.com/RyanYuuki/AnymeX/releases/download/v${version}/AnymeX-Linux.AppImage";
-    hash = "sha256-R7phF7FWsUqQLag51hQqHW51jRzUWbF7Gz+DJOGeCe0=";
+    hash = "sha256-05WNq2jRwwTlfmDX/Lyj4XBkCfA9K5WrEPFC6XVuI/k=";
   };
   appimageContents = appimageTools.extract {
     inherit pname version src;
