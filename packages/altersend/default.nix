@@ -1,12 +1,12 @@
 { appimageTools, fetchurl, lib }:
 let
   pname = "altersend";
-  version = "2.1.0";
+  version = "2.2.0";
   appimageName = "AlterSend-x86_64.AppImage";
   src = fetchurl {
     name = "${pname}-${version}.AppImage";
     url = "https://github.com/denislupookov/altersend/releases/download/v${version}/${appimageName}";
-    hash = "sha256-aXhjsgtBwnBRmlm7CZR7XOauCgudWDaBIGzJp1WVbYo=";
+    hash = "sha256-WqCPjf9a6HLonekf3W5xt+51uzs4NTaLUmLqo9/VDSE=";
   };
   appimageContents = appimageTools.extract { inherit pname version src; };
 in
