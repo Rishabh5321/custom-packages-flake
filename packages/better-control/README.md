@@ -48,7 +48,7 @@ You will the app in the app launcher menu just simply enter to launch.
 
 ### Integrating with NixOS declaratively.
 
-You can install this flake directly in declarative meathod.
+You can install this flake directly in declarative method.
 
 1. Add the Better-Control flake to your flake.nix inputs.
 ```nix

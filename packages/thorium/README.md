@@ -26,7 +26,7 @@ This Nix Flake provides multiple versions of the Thorium browser, optimized for 
 
 ### Using the Flake Profiles
 
-You can install this flake directly in declarative meathod.
+You can install this flake directly in declarative method.
 
 ```bash
 # For AVX2 (modern CPUs)
